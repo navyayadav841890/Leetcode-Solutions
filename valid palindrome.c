@@ -1,0 +1,17 @@
+// Title :125: valid palindrome
+// Link :https://leetcode.com/problems/valid-palindrome/submissions/2212147557
+
+#include <ctype.h>
+#include <stdbool.h>
+
+bool isPalindrome(char* s) {
+    int i = 0, j = strlen(s) - 1;
+
+    while (i < j) {
+        if (!isalnum(s[i])) i++;
+        else if (!isalnum(s[j])) j--;
+        else if (tolower(s[i++]) != tolower(s[j--]))
+            return false;
+    }
+    return true;
+}
